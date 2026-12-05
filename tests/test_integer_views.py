@@ -2,13 +2,13 @@
 
 import numpy as np
 
-from fastmi import (
+from pymutualinfo import (
     pairwise_mutual_information,
     select_features_by_cmim,
     select_features_by_mrmr,
     select_features_by_mutual_information,
 )
-from fastmi.mutual_information import _column_views, _resolve_estimator_options
+from pymutualinfo.mutual_information import _column_views, _resolve_estimator_options
 
 
 def _ordinal_and_nominal(n=3_000, seed=13):

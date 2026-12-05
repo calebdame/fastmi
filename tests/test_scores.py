@@ -3,13 +3,13 @@
 import numpy as np
 import pytest
 
-from fastmi import (
+from pymutualinfo import (
     pairwise_mutual_information,
     select_features_by_cmim,
     select_features_by_mrmr,
     select_features_by_mutual_information,
 )
-from fastmi.mutual_information import _resolve_estimator_options, _route_pairwise_mi
+from pymutualinfo.mutual_information import _resolve_estimator_options, _route_pairwise_mi
 
 
 def _independent():

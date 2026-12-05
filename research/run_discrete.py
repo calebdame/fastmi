@@ -39,7 +39,7 @@ import pandas as pd
 from joblib import Parallel, delayed
 from scipy import stats
 
-from fastmi import select_features_by_mutual_information
+from pymutualinfo import select_features_by_mutual_information
 
 from .run_ranking import ranking_metrics
 
@@ -112,13 +112,13 @@ CORRECTIONS = [
     "none", "shuffle", "shuffle_mean", "miller_madow", "grassberger", "chao_shen",
     "jackknife", "expected",
 ]
-#: Rules for bias_correction="auto" (see fastmi.mutual_information.AUTO_RULE).
+#: Rules for bias_correction="auto" (see pymutualinfo.mutual_information.AUTO_RULE).
 AUTO_RULES = ["occupied:5", "occupied:10", "cells:5", "blend:2:6", "blend:3:8", "blend:3:12", "blend:4:16"]
 
 
 def correction_task(case, k, strength, n, seed):
-    import fastmi.mutual_information as mi
-    from fastmi.mutual_information import _mi_discrete
+    import pymutualinfo.mutual_information as mi
+    from pymutualinfo.mutual_information import _mi_discrete
 
     rng = np.random.default_rng(seed)
     if case == "channel":
@@ -163,7 +163,7 @@ for _r in AUTO_RULES:
 
 
 def rank_task(n, seed, n_classes, with_ksg):
-    import fastmi.mutual_information as mi
+    import pymutualinfo.mutual_information as mi
 
     os.environ.setdefault("OMP_NUM_THREADS", "1")
     X, y, truth, is_cat = make_nb_dataset(n, seed, n_classes)

@@ -12,19 +12,13 @@ string columns.
 pip install pymutualinfo
 ```
 
-The package imports as `fastmi`:
-
-```python
-import fastmi
-```
-
 Requires Python 3.10 or newer. Dependencies: NumPy, pandas, scikit-learn, joblib and
 tqdm.
 
 ## Quick start
 
 ```python
-from fastmi import select_features_by_mutual_information, select_features_by_mrmr
+from pymutualinfo import select_features_by_mutual_information, select_features_by_mrmr
 
 scores = select_features_by_mutual_information(X, y, target_type="binary")  # MI per column, in nats
 order = select_features_by_mrmr(X, y, target_type="binary")                  # column indices, best first
@@ -42,10 +36,10 @@ signals), the default estimator orders features much closer to the true order:
 
 | Estimator | Spearman with true MI order | Precision@k |
 |---|---|---|
-| **fastmi (default)** | **0.85** | **0.90** |
+| **pymutualinfo (default)** | **0.85** | **0.90** |
 | scikit-learn KSG (`mutual_info_classif` / `mutual_info_regression`) | 0.67 | 0.74 |
 | scikit-learn KSG on rank-transformed columns | 0.68 | 0.75 |
-| fastmi 0.1 (Freedman-Diaconis bins) | 0.58 | 0.69 |
+| pymutualinfo 0.1 (Freedman-Diaconis bins) | 0.58 | 0.69 |
 
 **Much faster.** Single process unless noted:
 
@@ -81,7 +75,7 @@ transformers:
 ```python
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
-from fastmi import CMIMSelector
+from pymutualinfo import CMIMSelector
 
 pipe = Pipeline([
     ("select", CMIMSelector(k_features=20, target_type="binary")),
@@ -116,15 +110,12 @@ covers these cases and the binning, bias-correction and integer-column options.
 Selecting features on the full dataset and then evaluating on the same rows overstates
 performance. The companion package
 [outofsample](https://github.com/calebdame/outofsample) (`pip install outofsample`)
-wraps scikit-learn estimators and pipelines, including a fastmi selector step, so that
+wraps scikit-learn estimators and pipelines, including a pymutualinfo selector step, so that
 every row is predicted by a model that never saw it.
 
-## Migrating from `fast_mi`
+## Upgrading from older versions
 
-The package was called `fast_mi` before 0.2.0. `import fast_mi` still works but emits a
-`DeprecationWarning`; replace it with `import fastmi`. Version 0.2.0 also changes the
-default estimator, so scores differ from 0.1.0; `binning="fd", bias_correction="shuffle"`
-reproduces the old scores. See the
+Earlier versions were imported as `fast_mi` (0.1.x) and `fastmi` (0.2.0). Since 0.3.0 the only import name is `pymutualinfo`. Version 0.2.0 also changed the default estimator, so scores differ from 0.1.x; `binning="fd", bias_correction="shuffle"` reproduces the old scores. See the
 [changelog](https://github.com/calebdame/pymutualinfo/blob/main/CHANGELOG.md).
 
 ## License

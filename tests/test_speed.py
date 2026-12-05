@@ -6,10 +6,10 @@ import sys
 import numpy as np
 import pytest
 
-import fastmi
-from fastmi import pairwise_mutual_information, select_features_by_mrmr
-from fastmi.mutual_information import _factorize, _mi_discrete
-from fastmi.utils import discretize_with_missing
+import pymutualinfo
+from pymutualinfo import pairwise_mutual_information, select_features_by_mrmr
+from pymutualinfo.mutual_information import _factorize, _mi_discrete
+from pymutualinfo.utils import discretize_with_missing
 
 
 def test_factorize_matches_unique():
@@ -62,14 +62,14 @@ def test_parallel_pairwise_and_mrmr_match_serial(backend):
 
 
 def test_importing_fastmi_does_not_import_scikit_learn():
-    code = "import sys, fastmi; print('sklearn' in sys.modules, 'scipy' in sys.modules)"
+    code = "import sys, pymutualinfo; print('sklearn' in sys.modules, 'scipy' in sys.modules)"
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
     assert out.stdout.split() == ["False", "False"]
 
 
 def test_selectors_are_loaded_on_access():
-    assert fastmi.MRMRSelector.__name__ == "MRMRSelector"
-    from fastmi import CMIMSelector, FastMISelector, JMISelector  # noqa: F401
+    assert pymutualinfo.MRMRSelector.__name__ == "MRMRSelector"
+    from pymutualinfo import CMIMSelector, FastMISelector, JMISelector  # noqa: F401
 
     with pytest.raises(AttributeError):
-        fastmi.NotASelector  # noqa: B018
+        pymutualinfo.NotASelector  # noqa: B018

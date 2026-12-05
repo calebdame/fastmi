@@ -846,11 +846,11 @@ def select_features_by_mutual_information(
     encoding : str, optional
         Encoding strategy for non-numeric columns.
     binning : str, optional
-        Binning rule for numeric columns (see :func:`fastmi.utils.discretize`);
+        Binning rule for numeric columns (see :func:`pymutualinfo.utils.discretize`);
         ``None`` uses :data:`DEFAULT_BINNING`.
     n_bins : int or str, optional
         Bin count for the equal-frequency and uniform rules: an int or a rule
-        name from :data:`fastmi.binning.BIN_COUNT_RULES`.
+        name from :data:`pymutualinfo.binning.BIN_COUNT_RULES`.
     bias_correction : str, optional
         Bias correction of the plug-in estimate, one of
         :data:`BIAS_CORRECTIONS`; ``None`` uses :data:`DEFAULT_BIAS_CORRECTION`.
@@ -934,11 +934,11 @@ def pairwise_mutual_information(
     verbose : bool, optional
         Display a progress bar.
     binning : str, optional
-        Binning rule for numeric columns (see :func:`fastmi.utils.discretize`);
+        Binning rule for numeric columns (see :func:`pymutualinfo.utils.discretize`);
         ``None`` uses :data:`DEFAULT_BINNING`.
     n_bins : int or str, optional
         Bin count for the equal-frequency and uniform rules: an int or a rule
-        name from :data:`fastmi.binning.BIN_COUNT_RULES`.
+        name from :data:`pymutualinfo.binning.BIN_COUNT_RULES`.
     bias_correction : str, optional
         Bias correction of the plug-in estimate, one of
         :data:`BIAS_CORRECTIONS`; ``None`` uses :data:`DEFAULT_BIAS_CORRECTION`.

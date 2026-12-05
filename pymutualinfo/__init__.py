@@ -17,22 +17,22 @@ from .feature_selection import (
 )
 
 try:
-    __version__ = _version("fastmi")
+    __version__ = _version("pymutualinfo")
 except _PackageNotFoundError:  # running from a source checkout
-    __version__ = "0.2.0"
+    __version__ = "0.3.0"
 
 _SELECTORS = {"FastMISelector", "MRMRSelector", "CMIMSelector", "JMISelector"}
 
 
 def __getattr__(name):
     # The scikit-learn selectors are loaded on first use so that importing
-    # fastmi (including in every worker process of a parallel run) does not
+    # pymutualinfo (including in every worker process of a parallel run) does not
     # import scikit-learn.
     if name in _SELECTORS:
         from . import sklearn as _sklearn
 
         return getattr(_sklearn, name)
-    raise AttributeError(f"module 'fastmi' has no attribute {name!r}")
+    raise AttributeError(f"module 'pymutualinfo' has no attribute {name!r}")
 
 __all__ = [
     "encode_features",

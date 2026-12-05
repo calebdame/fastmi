@@ -14,8 +14,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from fastmi import select_features_by_mutual_information
-from fastmi.utils import discretize
+from pymutualinfo import select_features_by_mutual_information
+from pymutualinfo.utils import discretize
 
 RESULTS = Path(__file__).parent / "results"
 
@@ -50,14 +50,14 @@ def scaling(preset: str) -> pd.DataFrame:
     import subprocess
     import sys
 
-    from fastmi import pairwise_mutual_information, select_features_by_mrmr
+    from pymutualinfo import pairwise_mutual_information, select_features_by_mrmr
 
     full = preset == "full"
     rows = []
-    code = "import time; t = time.perf_counter(); import fastmi; print(time.perf_counter() - t)"
+    code = "import time; t = time.perf_counter(); import pymutualinfo; print(time.perf_counter() - t)"
     imports = [float(subprocess.run([sys.executable, "-c", code], capture_output=True, text=True).stdout)
                for _ in range(5)]
-    rows.append(dict(case="import fastmi", n_jobs=1, backend="", seconds=min(imports)))
+    rows.append(dict(case="import pymutualinfo", n_jobs=1, backend="", seconds=min(imports)))
     rng = np.random.default_rng(0)
     tiny = rng.standard_normal((1000, 16))
     tiny_y = (tiny[:, 0] > 0).astype(int)

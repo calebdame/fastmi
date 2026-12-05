@@ -2,8 +2,8 @@
 
 import numpy as np
 
-from fastmi import select_features_by_mutual_information
-from fastmi.binning import BIN_COUNT_RULES, resolve_n_bins
+from pymutualinfo import select_features_by_mutual_information
+from pymutualinfo.binning import BIN_COUNT_RULES, resolve_n_bins
 
 
 def test_accurate_rule_bin_counts():

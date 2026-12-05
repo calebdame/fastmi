@@ -1,8 +1,14 @@
 # Changelog
 
+## 0.3.0 (unreleased)
+
+- **The import package is now `pymutualinfo`**, matching the PyPI name: `pip install pymutualinfo`, then `import pymutualinfo`. Submodules move the same way (`pymutualinfo.mutual_information`, `pymutualinfo.sklearn`, ...).
+- **Breaking:** the old import names `fastmi` (0.2.0) and `fast_mi` (0.1.x) are removed. Replace them with `pymutualinfo` in your imports.
+- No changes to scores, rankings or defaults.
+
 ## 0.2.0 (2026-12-04)
 
-First public release, published on PyPI as `fastmi`. Highlights since 0.1.0:
+First public release, published on PyPI as `pymutualinfo` (imported as `fastmi`). Highlights since 0.1.0:
 
 - **Renamed to `fastmi`.** The distribution and the import package are now
   `fastmi`, and the repository moved to `github.com/calebdame/pymutualinfo` (the old

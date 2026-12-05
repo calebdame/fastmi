@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
 
-from fastmi.encoding import encode_features
+from pymutualinfo.encoding import encode_features
 
 
 def test_label_encoding_dataframe():

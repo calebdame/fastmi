@@ -22,7 +22,7 @@ Connect), so no API token is stored in the repository.
 ## Cutting a release
 
 1. Set `version` in `pyproject.toml` (and the `__version__` fallback in
-   `fastmi/__init__.py`) and move the `## Unreleased` entries in
+   `pymutualinfo/__init__.py`) and move the `## Unreleased` entries in
    `CHANGELOG.md` under a `## <version> (<date>)` heading; merge to `main`.
 2. Tag the merge commit and push the tag:
 
@@ -49,6 +49,6 @@ python -m build
 twine check --strict dist/*
 ```
 
-The wheel contains the `fastmi` package and the deprecated `fast_mi` alias.
+The wheel contains only the `pymutualinfo` package.
 The research and benchmark code stays in the repository and is not part of
 the sdist or the wheel.

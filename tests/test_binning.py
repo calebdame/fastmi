@@ -3,7 +3,7 @@ import pytest
 from sklearn.base import clone
 from sklearn.metrics import mutual_info_score
 
-from fastmi import (
+from pymutualinfo import (
     MRMRSelector,
     pairwise_mutual_information,
     select_features_by_cmim,
@@ -11,14 +11,14 @@ from fastmi import (
     select_features_by_mrmr,
     select_features_by_mutual_information,
 )
-from fastmi.binning import (
+from pymutualinfo.binning import (
     BIN_COUNT_RULES,
     EQUAL_WIDTH_METHODS,
     equal_frequency_codes,
     resolve_n_bins,
 )
-from fastmi.mutual_information import BIAS_CORRECTIONS, _mi_discrete
-from fastmi.utils import discretize, discretize_with_missing
+from pymutualinfo.mutual_information import BIAS_CORRECTIONS, _mi_discrete
+from pymutualinfo.utils import discretize, discretize_with_missing
 
 
 def _same_partition(a, b):
@@ -250,7 +250,7 @@ def test_selectors_expose_estimator_options():
 
 
 def test_defaults_are_rank_binning_with_auto_correction():
-    from fastmi import mutual_information as mi
+    from pymutualinfo import mutual_information as mi
 
     assert (mi.DEFAULT_BINNING, mi.DEFAULT_N_BINS, mi.DEFAULT_BIAS_CORRECTION) == (
         "hybrid",
@@ -306,7 +306,7 @@ def test_small_integer_columns_stay_categories_by_default():
 
 def test_discrete_features_mask_and_encoding():
     import pandas as pd
-    from fastmi.mutual_information import _discrete_mask
+    from pymutualinfo.mutual_information import _discrete_mask
 
     df = pd.DataFrame({"a": [1.0, 2.0, 3.0], "b": ["x", "y", "x"], "c": [1, 2, 3]})
     assert _discrete_mask(df, None, None).tolist() == [False, False, False]

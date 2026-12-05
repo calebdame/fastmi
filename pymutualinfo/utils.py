@@ -22,14 +22,14 @@ def discretize(
     values : numpy.ndarray
         Values to discretize (no NaNs; see :func:`discretize_with_missing`).
     method : str, default "fd"
-        Binning rule, one of :data:`fastmi.binning.METHODS`. ``"fd"`` is the
+        Binning rule, one of :data:`pymutualinfo.binning.METHODS`. ``"fd"`` is the
         Freedman-Diaconis rule with its legacy behaviour (see below).
         ``"quantile"`` and ``"hybrid"`` are equal-frequency (rank-based) rules;
         ``"hybrid"`` also gives each heavy point mass its own bin. ``"none"``
         returns *values* unchanged (each distinct value is a category).
     n_bins : int or str, optional
         Bin count for ``"quantile"``, ``"hybrid"`` and ``"uniform"``: an integer
-        or a rule name from :data:`fastmi.binning.BIN_COUNT_RULES` (default
+        or a rule name from :data:`pymutualinfo.binning.BIN_COUNT_RULES` (default
         ``"cbrt"``, i.e. ``ceil(n ** (1/3))``).
     max_bins : int or str, optional
         Upper bound on the bin count of the equal-width rules.

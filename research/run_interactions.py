@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from fastmi import pairwise_interaction_information, select_features_by_mutual_information
+from pymutualinfo import pairwise_interaction_information, select_features_by_mutual_information
 
 RESULTS = Path(__file__).parent / "results"
 

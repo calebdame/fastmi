@@ -1,6 +1,6 @@
 # Utility Functions
 
-The `fastmi.utils` module contains small helpers used throughout the package.
+The `pymutualinfo.utils` module contains small helpers used throughout the package.
 
 ## `discretize`
 
@@ -15,7 +15,7 @@ discretize(
 ) -> np.ndarray
 ```
 
-Transforms a numeric array into discrete labels. With the default `"fd"` rule it uses Freedman–Diaconis bin widths; integer-valued arrays are returned unchanged, as are arrays for which the suggested number of bins would be at least the number of unique values. The other rules (`fastmi.binning.METHODS`, described under "Estimator options" in `mutual_information.md`) always return integer labels. `max_bins` caps the equal-width rules; integer-valued input with at most `max_categories` distinct values is returned unchanged. The result is deterministic.
+Transforms a numeric array into discrete labels. With the default `"fd"` rule it uses Freedman–Diaconis bin widths; integer-valued arrays are returned unchanged, as are arrays for which the suggested number of bins would be at least the number of unique values. The other rules (`pymutualinfo.binning.METHODS`, described under "Estimator options" in `mutual_information.md`) always return integer labels. `max_bins` caps the equal-width rules; integer-valued input with at most `max_categories` distinct values is returned unchanged. The result is deterministic.
 
 ### Parameters
 
@@ -31,7 +31,7 @@ A NumPy array of integer bin labels in `[0, n_bins)` (or `values` itself when di
 
 ```python
 import numpy as np
-from fastmi.utils import discretize
+from pymutualinfo.utils import discretize
 
 arr = np.random.normal(size=100)
 result = discretize(arr)

@@ -1,4 +1,4 @@
-"""Compare fastmi with scikit-learn's mutual information estimators.
+"""Compare pymutualinfo with scikit-learn's mutual information estimators.
 
 Three sections, all with fixed seeds:
 
@@ -10,14 +10,14 @@ Three sections, all with fixed seeds:
   analytic ground truth (bivariate Gaussians, discrete symmetric channels and a
   continuous-feature / binary-target channel).
 * ``selection``: recovery of known informative features on synthetic datasets for
-  fastmi MI ranking, mRMR, CMIM and JMI versus the sklearn MI ranking, plus the
-  Spearman rank agreement between the fastmi and sklearn scores.
+  pymutualinfo MI ranking, mRMR, CMIM and JMI versus the sklearn MI ranking, plus the
+  Spearman rank agreement between the pymutualinfo and sklearn scores.
 
 scikit-learn uses the Kraskov (KSG) k-nearest-neighbour estimator with
 ``n_neighbors=3`` for continuous features and adds a little noise to continuous
 columns, so ``random_state`` is fixed. Columns that are genuinely discrete are
 passed with ``discrete_features`` set accordingly (its best mode for such data).
-sklearn cannot take NaN or string columns: NaN cases run for fastmi only, and
+sklearn cannot take NaN or string columns: NaN cases run for pymutualinfo only, and
 mixed data is ordinal-encoded for sklearn outside the timed region.
 
 sklearn runs that would exceed ``--sk-cap`` seconds are not executed. Their time
@@ -47,7 +47,7 @@ from sklearn.metrics import mutual_info_score
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from fastmi import (  # noqa: E402
+from pymutualinfo import (  # noqa: E402
     select_features_by_cmim,
     select_features_by_jmi,
     select_features_by_mrmr,
@@ -380,11 +380,11 @@ def run_selection(cfg, log):
                 methods = {}
                 t0 = time.perf_counter()
                 fast_scores = select_features_by_mutual_information(X, y, target_type=tt)
-                methods["fastmi MI"] = (np.argsort(-fast_scores, kind="stable"),
+                methods["pymutualinfo MI"] = (np.argsort(-fast_scores, kind="stable"),
                                          time.perf_counter() - t0)
-                for label, fn in [("fastmi mRMR", select_features_by_mrmr),
-                                  ("fastmi CMIM", select_features_by_cmim),
-                                  ("fastmi JMI", select_features_by_jmi)]:
+                for label, fn in [("pymutualinfo mRMR", select_features_by_mrmr),
+                                  ("pymutualinfo CMIM", select_features_by_cmim),
+                                  ("pymutualinfo JMI", select_features_by_jmi)]:
                     t0 = time.perf_counter()
                     ranking = fn(X, y, target_type=tt)
                     methods[label] = (ranking, time.perf_counter() - t0)
@@ -427,7 +427,7 @@ def markdown_report(speed, acc, sel, ranks, cap) -> str:
         for r in core:
             ratio = (f"{r.sk / r.fast:.0f}x" if isinstance(r.sk, float) and r.fast else "")
             rows.append([f"{r.n:,}", r.p, r.n_jobs, _fmt_t(r.fast), _fmt_t(r.sk), ratio])
-        parts.append(_md_table(["n", "p", "n_jobs", "fastmi (s)", "sklearn (s)",
+        parts.append(_md_table(["n", "p", "n_jobs", "pymutualinfo (s)", "sklearn (s)",
                                 "speed-up"], rows))
         parts.append(f"\n`>cap` = sklearn projected beyond the {cap:.0f}s cap from a 2-column "
                      "probe and not run.\n")
@@ -442,7 +442,7 @@ def markdown_report(speed, acc, sel, ranks, cap) -> str:
             ratio = (f"{r.sk / r.fast:.0f}x" if isinstance(r.sk, float) and r.fast else "")
             sk = "unsupported (NaN)" if r.kind == "nan" else _fmt_t(r.sk)
             rows.append([r.kind, r.target, f"{r.n:,}", _fmt_t(r.fast), sk, ratio])
-        parts.append(_md_table(["data", "target", "n", "fastmi (s)", "sklearn (s)",
+        parts.append(_md_table(["data", "target", "n", "pymutualinfo (s)", "sklearn (s)",
                                 "speed-up"], rows))
     if acc:
         parts.append("\n### Accuracy against analytic MI (nats)\n")
@@ -460,7 +460,7 @@ def markdown_report(speed, acc, sel, ranks, cap) -> str:
         parts.append("\n### Feature selection: informative-signal recall@k (mean over seeds)\n")
         df = pd.DataFrame(sel)
         piv = df.pivot_table(index=["dataset", "n"], columns="method", values="group_recall")
-        order = ["fastmi MI", "fastmi mRMR", "fastmi CMIM", "fastmi JMI", "sklearn MI"]
+        order = ["pymutualinfo MI", "pymutualinfo mRMR", "pymutualinfo CMIM", "pymutualinfo JMI", "sklearn MI"]
         rows = [[d, f"{n:,}"] + [f"{piv.loc[(d, n), m]:.2f}" for m in order]
                 for d, n in piv.index]
         parts.append(_md_table(["dataset", "n"] + order, rows))
@@ -471,7 +471,7 @@ def markdown_report(speed, acc, sel, ranks, cap) -> str:
         parts.append(_md_table(["dataset", "n"] + order, rows))
         rk = pd.DataFrame(ranks).groupby(["dataset", "n"])[
             ["spearman", "spearman_relevant", "topk_overlap"]].mean()
-        parts.append("\n### Rank agreement between fastmi MI and sklearn MI scores\n")
+        parts.append("\n### Rank agreement between pymutualinfo MI and sklearn MI scores\n")
         parts.append(_md_table(
             ["dataset", "n", "Spearman (all features)", "Spearman (relevant features)",
              "top-k overlap"],

@@ -1,6 +1,6 @@
 # Feature Selection Algorithms
 
-The `fastmi.feature_selection` module implements wrappers around the
+The `pymutualinfo.feature_selection` module implements wrappers around the
 mutual‑information routines to perform greedy feature ranking.  The following
 methods are provided:
 
@@ -9,7 +9,7 @@ methods are provided:
 * `select_features_by_jmi`
 
 In addition to the function APIs, scikit‑learn compatible transformers are
-available in `fastmi.sklearn`:
+available in `pymutualinfo.sklearn`:
 
 * `FastMISelector`
 * `MRMRSelector`
@@ -24,11 +24,11 @@ they can be dropped into an `sklearn.pipeline.Pipeline`.
 
 ```python
 import pandas as pd
-from fastmi.feature_selection import (
+from pymutualinfo.feature_selection import (
     select_features_by_cmim,
     select_features_by_jmi,
 )
-from fastmi.mutual_information import select_features_by_mrmr
+from pymutualinfo.mutual_information import select_features_by_mrmr
 
 X = pd.DataFrame({
     "x1": [0, 1, 1, 0],
@@ -54,7 +54,7 @@ The selectors can also be used as transformers inside a scikit‑learn pipeline:
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 import pandas as pd
-from fastmi.sklearn import CMIMSelector
+from pymutualinfo.sklearn import CMIMSelector
 
 X = pd.DataFrame({
     "x1": [0, 1, 1, 0],
@@ -100,7 +100,7 @@ All three rankers are greedy. They pick the feature with the highest score, add 
 the selected set `S`, and repeat. Every MI term uses the bias-corrected discrete
 estimator, in nats.
 
-| Method | Reference score for candidate `X` | `fastmi` score |
+| Method | Reference score for candidate `X` | `pymutualinfo` score |
 |---|---|---|
 | mRMR (Peng et al., 2005, MID form) | `I(X;Y) - mean_{s in S} I(X;s)` | Same. |
 | CMIM (Fleuret, 2004) | `min( I(X;Y), min_{s in S} I(X;Y given s) )` | `I(X;Y)` while `S` is empty, then `min_{s in S} I(X;Y given s)`. The `I(X;Y)` term is not part of the minimum after the first pick. |
@@ -133,7 +133,7 @@ n=2e4. `candidates=` restricts the screen to pairs within the given columns.
 
 ```python
 import numpy as np
-from fastmi import pairwise_interaction_information, select_features_by_mutual_information
+from pymutualinfo import pairwise_interaction_information, select_features_by_mutual_information
 
 relevance = select_features_by_mutual_information(X, y)
 synergy = pairwise_interaction_information(X, y)

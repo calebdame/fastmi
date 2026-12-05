@@ -1,6 +1,6 @@
 import numpy as np
 
-from fastmi.utils import discretize
+from pymutualinfo.utils import discretize
 
 
 def test_discretize_integers():

@@ -81,7 +81,7 @@ def select_features_by_cmim(
         others can be pruned by setting this threshold.
     binning, n_bins, bias_correction, discrete_features : optional
         Estimator options, as in
-        :func:`fastmi.select_features_by_mutual_information`.
+        :func:`pymutualinfo.select_features_by_mutual_information`.
 
     Returns
     -------
@@ -235,7 +235,7 @@ def select_features_by_jmi(
         If ``True``, also return the cumulative JMI score for each feature.
     binning, n_bins, bias_correction, discrete_features : optional
         Estimator options, as in
-        :func:`fastmi.select_features_by_mutual_information`.
+        :func:`pymutualinfo.select_features_by_mutual_information`.
 
     Returns
     -------
@@ -350,7 +350,7 @@ def pairwise_interaction_information(
         Only pairs within these columns are scored (others are 0). All pairs
         cost ``p * (p - 1) / 2`` joint MI evaluations.
     Other parameters are as in
-    :func:`fastmi.select_features_by_mutual_information`.
+    :func:`pymutualinfo.select_features_by_mutual_information`.
 
     Returns
     -------

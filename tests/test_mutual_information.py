@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from fastmi.mutual_information import (
+from pymutualinfo.mutual_information import (
     select_features_by_mutual_information,
     _mi_discrete_counter,
     _mi_discrete_vectorized,
