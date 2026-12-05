@@ -113,12 +113,9 @@ performance. The companion package
 wraps scikit-learn estimators and pipelines, including a pymutualinfo selector step, so that
 every row is predicted by a model that never saw it.
 
-## Migrating from `fast_mi`
+## Upgrading from older versions
 
-The package was called `fast_mi` before 0.2.0. `import fast_mi` still works but emits a
-`DeprecationWarning`; replace it with `import pymutualinfo`. Version 0.2.0 also changes the
-default estimator, so scores differ from 0.1.0; `binning="fd", bias_correction="shuffle"`
-reproduces the old scores. See the
+Earlier versions were imported as `fast_mi` (0.1.x) and `fastmi` (0.2.0). Since 0.3.0 the only import name is `pymutualinfo`. Version 0.2.0 also changed the default estimator, so scores differ from 0.1.x; `binning="fd", bias_correction="shuffle"` reproduces the old scores. See the
 [changelog](https://github.com/calebdame/pymutualinfo/blob/main/CHANGELOG.md).
 
 ## License

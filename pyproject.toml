@@ -54,8 +54,7 @@ Changelog = "https://github.com/calebdame/pymutualinfo/blob/main/CHANGELOG.md"
 Issues = "https://github.com/calebdame/pymutualinfo/issues"
 
 [tool.setuptools]
-# `fast_mi` is the deprecated pre-0.2.0 name, kept as a thin alias of `pymutualinfo`.
-packages = ["pymutualinfo", "fastmi", "fast_mi"]
+packages = ["pymutualinfo"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

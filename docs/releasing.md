@@ -49,6 +49,6 @@ python -m build
 twine check --strict dist/*
 ```
 
-The wheel contains the `pymutualinfo` package and the deprecated `fast_mi` alias.
+The wheel contains only the `pymutualinfo` package.
 The research and benchmark code stays in the repository and is not part of
 the sdist or the wheel.
