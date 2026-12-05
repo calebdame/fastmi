@@ -23,9 +23,9 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from fastmi.binning import equal_frequency_codes
-from fastmi.mutual_information import _mi_discrete
-from fastmi.utils import discretize
+from pymutualinfo.binning import equal_frequency_codes
+from pymutualinfo.mutual_information import _mi_discrete
+from pymutualinfo.utils import discretize
 
 from .datasets import MARGINALS
 from .truth import gaussian_mi

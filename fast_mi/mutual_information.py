@@ -1,7 +1,7 @@
-"""Deprecated alias of :mod:`fastmi.mutual_information`."""
+"""Deprecated alias of :mod:`pymutualinfo.mutual_information`."""
 
 import sys
 
-import fastmi.mutual_information
+import pymutualinfo.mutual_information
 
-sys.modules[__name__] = fastmi.mutual_information
+sys.modules[__name__] = pymutualinfo.mutual_information

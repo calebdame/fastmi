@@ -1,4 +1,4 @@
-"""Compare rules for bias_correction="auto" (fastmi.mutual_information.AUTO_RULE).
+"""Compare rules for bias_correction="auto" (pymutualinfo.mutual_information.AUTO_RULE).
 
 For each rule:
 * ranking quality on the main benchmark (research.run_ranking datasets);
@@ -26,8 +26,8 @@ RULES = ["occupied:5", "blend:2:6", "blend:3:8", "blend:3:12"]
 
 
 def ranking_task(rule, scenario, target, n, seed):
-    import fastmi.mutual_information as mi
-    from fastmi import select_features_by_cmim, select_features_by_mrmr
+    import pymutualinfo.mutual_information as mi
+    from pymutualinfo import select_features_by_cmim, select_features_by_mrmr
 
     from .datasets import make_dataset
     from .estimators import H
@@ -49,8 +49,8 @@ def ranking_task(rule, scenario, target, n, seed):
 
 
 def channel_rmse(rule, seeds):
-    import fastmi.mutual_information as mi
-    from fastmi.mutual_information import _mi_discrete
+    import pymutualinfo.mutual_information as mi
+    from pymutualinfo.mutual_information import _mi_discrete
 
     mi.AUTO_RULE = rule
     k, e, n = 8, 0.2, 100
@@ -66,8 +66,8 @@ def channel_rmse(rule, seeds):
 
 
 def cmim_time(rule, n):
-    import fastmi.mutual_information as mi
-    from fastmi import select_features_by_cmim
+    import pymutualinfo.mutual_information as mi
+    from pymutualinfo import select_features_by_cmim
 
     mi.AUTO_RULE = rule
     rng = np.random.default_rng(0)

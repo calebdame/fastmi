@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-import fastmi.mutual_information as mi_mod
-from fastmi import (
+import pymutualinfo.mutual_information as mi_mod
+from pymutualinfo import (
     pairwise_mutual_information,
     select_features_by_cmim,
     select_features_by_jmi,

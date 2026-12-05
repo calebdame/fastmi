@@ -6,7 +6,7 @@ import sys
 
 import pytest
 
-import fastmi
+import pymutualinfo
 
 
 def _fresh_import(name):
@@ -16,12 +16,12 @@ def _fresh_import(name):
 
 
 def test_import_fast_mi_warns_and_reexports():
-    with pytest.warns(DeprecationWarning, match="renamed to 'fastmi'"):
+    with pytest.warns(DeprecationWarning, match="renamed to 'pymutualinfo'"):
         fast_mi = _fresh_import("fast_mi")
-    assert fast_mi.__all__ == fastmi.__all__
-    assert fast_mi.__version__ == fastmi.__version__
-    for name in fastmi.__all__:
-        assert getattr(fast_mi, name) is getattr(fastmi, name)
+    assert fast_mi.__all__ == pymutualinfo.__all__
+    assert fast_mi.__version__ == pymutualinfo.__version__
+    for name in pymutualinfo.__all__:
+        assert getattr(fast_mi, name) is getattr(pymutualinfo, name)
 
 
 def test_fast_mi_submodules_are_fastmi_modules():
@@ -31,9 +31,9 @@ def test_fast_mi_submodules_are_fastmi_modules():
     from fast_mi.sklearn import MRMRSelector
     import fast_mi.utils
 
-    assert select_features_by_mutual_information is fastmi.select_features_by_mutual_information
-    assert MRMRSelector is fastmi.MRMRSelector
-    assert fast_mi.utils is fastmi.utils
+    assert select_features_by_mutual_information is pymutualinfo.select_features_by_mutual_information
+    assert MRMRSelector is pymutualinfo.MRMRSelector
+    assert fast_mi.utils is pymutualinfo.utils
 
 
 def test_fast_mi_alias_does_not_import_scikit_learn():

@@ -14,9 +14,9 @@ from typing import Callable
 import numpy as np
 from scipy.stats import rankdata
 
-from fastmi.binning import BIN_COUNT_RULES
-from fastmi.mutual_information import _mi_discrete
-from fastmi.utils import discretize, discretize_with_missing
+from pymutualinfo.binning import BIN_COUNT_RULES
+from pymutualinfo.mutual_information import _mi_discrete
+from pymutualinfo.utils import discretize, discretize_with_missing
 
 
 # Extra bin-count rules for the k sweep: ceil(c * n^(1/3)) with at least 2 bins.

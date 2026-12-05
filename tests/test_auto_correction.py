@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-import fastmi.mutual_information as mi
-from fastmi.mutual_information import _entropy_jackknife, _mi_discrete
+import pymutualinfo.mutual_information as mi
+from pymutualinfo.mutual_information import _entropy_jackknife, _mi_discrete
 
 
 def test_auto_blends_between_miller_madow_and_permutation_mean():

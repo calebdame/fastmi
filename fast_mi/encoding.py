@@ -1,7 +1,7 @@
-"""Deprecated alias of :mod:`fastmi.encoding`."""
+"""Deprecated alias of :mod:`pymutualinfo.encoding`."""
 
 import sys
 
-import fastmi.encoding
+import pymutualinfo.encoding
 
-sys.modules[__name__] = fastmi.encoding
+sys.modules[__name__] = pymutualinfo.encoding

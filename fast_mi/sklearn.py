@@ -1,7 +1,7 @@
-"""Deprecated alias of :mod:`fastmi.sklearn`."""
+"""Deprecated alias of :mod:`pymutualinfo.sklearn`."""
 
 import sys
 
-import fastmi.sklearn
+import pymutualinfo.sklearn
 
-sys.modules[__name__] = fastmi.sklearn
+sys.modules[__name__] = pymutualinfo.sklearn

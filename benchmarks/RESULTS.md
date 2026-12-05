@@ -1,6 +1,6 @@
-# fastmi vs scikit-learn
+# pymutualinfo vs scikit-learn
 
-This document compares `fastmi` with scikit-learn's `mutual_info_classif`,
+This document compares `pymutualinfo` with scikit-learn's `mutual_info_classif`,
 `mutual_info_regression` and `mutual_info_score`. All numbers come from:
 
 ```bash
@@ -13,7 +13,7 @@ The script uses fixed seeds and offers `small`, `medium` and `large` presets.
 **Setup**
 - Hardware: AMD Ryzen 7 9800X3D (8 cores, 16 threads), no other heavy load during the
   timed runs.
-- Software: Python 3.15, NumPy 2.5.5, scikit-learn 1.9.1, `fastmi` at the
+- Software: Python 3.15, NumPy 2.5.5, scikit-learn 1.9.1, `pymutualinfo` at the
   `audit/2026-12` branch.
 - The medium preset takes about 5.5 minutes in total.
 
@@ -23,8 +23,8 @@ The script uses fixed seeds and offers `small`, `medium` and `large` presets.
 - Integer and categorical columns are passed with `discrete_features` set, which is
   sklearn's best mode for them. For a discrete feature and discrete target this is
   the plug-in estimator, identical to `mutual_info_score`.
-- sklearn cannot take NaN or string columns. NaN cases run for `fastmi` only. Mixed
-  data is ordinal-encoded for sklearn outside the timed region. `fastmi` gets the
+- sklearn cannot take NaN or string columns. NaN cases run for `pymutualinfo` only. Mixed
+  data is ordinal-encoded for sklearn outside the timed region. `pymutualinfo` gets the
   raw DataFrame with `encoding="label"`.
 
 **How timings are taken**
@@ -34,13 +34,13 @@ The script uses fixed seeds and offers `small`, `medium` and `large` presets.
 
 ## Verdict
 
-### Speed: `fastmi` wins nearly everywhere
+### Speed: `pymutualinfo` wins nearly everywhere
 
 On continuous features, per-feature MI scoring is **9-31x faster** than sklearn
 with `n_jobs=1`, from n=1e3 to n=1e6. With `n_jobs=8` on both sides it is
 **13-20x faster** for n >= 1e5.
 
-| Case | `fastmi` | sklearn |
+| Case | `pymutualinfo` | sklearn |
 |---|---|---|
 | n=1e6, p=100, serial | 9.5 s | ~220 s (projected) |
 | n=1e6, p=100, 8 jobs | 1.9 s | 35 s |
@@ -53,7 +53,7 @@ For a continuous target, sklearn's mixed discrete/continuous estimator is slow:
 The exception is discrete features with a discrete target, where sklearn falls back
 to the plug-in estimator. There the two are close (1-3x).
 
-`fastmi` also handles NaN natively (about 1.4x the NaN-free time) and takes string
+`pymutualinfo` also handles NaN natively (about 1.4x the NaN-free time) and takes string
 columns directly. Neither is possible in sklearn.
 
 `n_jobs > 1` only pays off from roughly n >= 1e4 or p >= 100. For tiny inputs, the
@@ -62,24 +62,24 @@ serial.
 
 ### Absolute accuracy: mixed, as expected for a histogram estimator
 
-**Discrete data: `fastmi` is equal or better.**
+**Discrete data: `pymutualinfo` is equal or better.**
 - At large n, both match the analytic MI within 0.01 nats.
 - At small n with many categories, the shuffle bias correction is much better than
-  the plug-in estimate. On an 8-symbol channel at n=100, `fastmi` has RMSE 0.116
+  the plug-in estimate. On an 8-symbol channel at n=100, `pymutualinfo` has RMSE 0.116
   versus 0.277 for sklearn and `mutual_info_score`, which carry a +0.26 bias.
 
 **Smooth continuous data with strong dependence: sklearn's KSG is clearly more
-accurate.** `fastmi` systematically underestimates because equal-width binning
+accurate.** `pymutualinfo` systematically underestimates because equal-width binning
 loses information. For a Gaussian with rho=0.9 (true MI 0.83 nats):
 
-| n | `fastmi` bias | sklearn bias |
+| n | `pymutualinfo` bias | sklearn bias |
 |---|---|---|
 | 100 | -0.29 | -0.02 |
 | 10,000 | -0.07 | +0.01 |
 
 For the low-noise binary-threshold channel (eps=0.05) at n >= 1e3, sklearn's RMSE is also about 3x lower. At eps=0.25 the two are on par.
 
-**Weak dependence and independence: `fastmi` matches or beats sklearn.** For
+**Weak dependence and independence: `pymutualinfo` matches or beats sklearn.** For
 rho <= 0.3, its RMSE is slightly lower, because the estimate has lower variance.
 
 ### Feature-selection quality: the redundancy-aware rankers are the real win
@@ -87,8 +87,8 @@ rho <= 0.3, its RMSE is slightly lower, because the estimate has lower variance.
 Metric: recall@k of the k informative signals. A signal counts as found when any of
 its redundant copies is in the top k.
 
-**Univariate ranking (`fastmi` MI vs sklearn MI) is a wash.**
-- `fastmi` is better on `linear-classif` (0.97 vs 0.90).
+**Univariate ranking (`pymutualinfo` MI vs sklearn MI) is a wash.**
+- `pymutualinfo` is better on `linear-classif` (0.97 vs 0.90).
 - The two are equal on `nonlinear-reg` and `skewed-classif`.
 - sklearn is slightly better on `redundant-multiclass` (0.58-0.75 vs 0.75-0.83) and
   `discrete-xor` at n=2e4.
@@ -109,12 +109,12 @@ informative ones and are counted as relevant, while mRMR deliberately avoids the
 cannot see a pair of features that has no marginal signal.
 
 **Rank agreement.** On the relevant features, the Spearman correlation between the
-`fastmi` and sklearn MI scores is high: 0.73-0.98 on four datasets. The exception
+`pymutualinfo` and sklearn MI scores is high: 0.73-0.98 on four datasets. The exception
 is `redundant-multiclass` (0.30-0.52), where near-duplicate features tie. Across
 all features it is only 0.4-0.8, because the order of the noise features is
 arbitrary for both estimators. The top-k sets overlap 67-100%.
 
-**Ranking cost.** `fastmi` MI ranking is always the fastest option. mRMR, CMIM and
+**Ranking cost.** `pymutualinfo` MI ranking is always the fastest option. mRMR, CMIM and
 JMI are more expensive:
 - At n=2e4 on continuous data they are comparable to or faster than sklearn's
   univariate MI (0.3-1.6 s vs 0.9-1.6 s).
@@ -123,10 +123,10 @@ JMI are more expensive:
 
 ### Recommendations
 
-- Use `fastmi` for speed, for large n or p, for NaN or categorical data, and for
+- Use `pymutualinfo` for speed, for large n or p, for NaN or categorical data, and for
   redundancy-aware selection. Prefer CMIM or mRMR when features may be redundant.
 - When the absolute MI value matters on smooth continuous data with strong
-  dependence, at small n, use a kNN (KSG) estimator. `fastmi`'s histogram
+  dependence, at small n, use a kNN (KSG) estimator. `pymutualinfo`'s histogram
   estimate is biased low there, although rankings are largely unaffected.
 - Use `n_jobs=1` for small inputs (n < 1e4 and p < 100).
 
@@ -143,7 +143,7 @@ it drops from 0.35 s to 0.11 s.
 
 #### Speed: Gaussian features, binary target
 
-| n | p | n_jobs | fastmi (s) | sklearn (s) | speed-up |
+| n | p | n_jobs | pymutualinfo (s) | sklearn (s) | speed-up |
 |---|---|---|---|---|---|
 | 1,000 | 10 | 1 | 0.002 | 0.016 | 9x |
 | 1,000 | 10 | 8 | 0.012 | 0.012 | 1x |
@@ -167,7 +167,7 @@ it drops from 0.35 s to 0.11 s.
 
 #### Speed: data and target variants (p=10, n_jobs=1)
 
-| data | target | n | fastmi (s) | sklearn (s) | speed-up |
+| data | target | n | pymutualinfo (s) | sklearn (s) | speed-up |
 |---|---|---|---|---|---|
 | gaussian | binary | 10,000 | 0.009 | 0.140 | 16x |
 | gaussian | multiclass | 10,000 | 0.009 | 0.149 | 16x |
@@ -252,7 +252,7 @@ it drops from 0.35 s to 0.11 s.
 
 #### Feature selection: informative-signal recall@k (mean over seeds)
 
-| dataset | n | fastmi MI | fastmi mRMR | fastmi CMIM | fastmi JMI | sklearn MI |
+| dataset | n | pymutualinfo MI | pymutualinfo mRMR | pymutualinfo CMIM | pymutualinfo JMI | sklearn MI |
 |---|---|---|---|---|---|---|
 | discrete-xor | 2,000 | 0.33 | 0.44 | 0.33 | 0.33 | 0.33 |
 | discrete-xor | 20,000 | 0.33 | 0.33 | 0.33 | 0.33 | 0.44 |
@@ -267,7 +267,7 @@ it drops from 0.35 s to 0.11 s.
 
 #### Feature selection: mean time per ranking (s)
 
-| dataset | n | fastmi MI | fastmi mRMR | fastmi CMIM | fastmi JMI | sklearn MI |
+| dataset | n | pymutualinfo MI | pymutualinfo mRMR | pymutualinfo CMIM | pymutualinfo JMI | sklearn MI |
 |---|---|---|---|---|---|---|
 | discrete-xor | 2,000 | 0.005 | 0.077 | 0.133 | 0.129 | 0.025 |
 | discrete-xor | 20,000 | 0.023 | 0.385 | 0.730 | 0.706 | 0.049 |
@@ -280,7 +280,7 @@ it drops from 0.35 s to 0.11 s.
 | skewed-classif | 2,000 | 0.012 | 0.086 | 0.152 | 0.160 | 0.133 |
 | skewed-classif | 20,000 | 0.059 | 0.516 | 0.955 | 0.952 | 1.436 |
 
-#### Rank agreement between fastmi MI and sklearn MI scores
+#### Rank agreement between pymutualinfo MI and sklearn MI scores
 
 | dataset | n | Spearman (all features) | Spearman (relevant features) | top-k overlap |
 |---|---|---|---|---|

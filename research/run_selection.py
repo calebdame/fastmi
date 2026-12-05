@@ -26,7 +26,7 @@ import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
 
-from fastmi import (
+from pymutualinfo import (
     select_features_by_cmim,
     select_features_by_jmi,
     select_features_by_mrmr,

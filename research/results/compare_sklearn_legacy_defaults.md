@@ -33,7 +33,7 @@
 
 ### Feature selection: informative-signal recall@k (mean over seeds)
 
-| dataset | n | fastmi MI | fastmi mRMR | fastmi CMIM | fastmi JMI | sklearn MI |
+| dataset | n | pymutualinfo MI | pymutualinfo mRMR | pymutualinfo CMIM | pymutualinfo JMI | sklearn MI |
 |---|---|---|---|---|---|---|
 | discrete-xor | 2,000 | 0.33 | 0.44 | 0.33 | 0.33 | 0.33 |
 | discrete-xor | 20,000 | 0.33 | 0.33 | 0.33 | 0.33 | 0.44 |
@@ -48,7 +48,7 @@
 
 ### Feature selection: mean time per ranking (s)
 
-| dataset | n | fastmi MI | fastmi mRMR | fastmi CMIM | fastmi JMI | sklearn MI |
+| dataset | n | pymutualinfo MI | pymutualinfo mRMR | pymutualinfo CMIM | pymutualinfo JMI | sklearn MI |
 |---|---|---|---|---|---|---|
 | discrete-xor | 2,000 | 0.004 | 0.074 | 0.125 | 0.113 | 0.024 |
 | discrete-xor | 20,000 | 0.021 | 0.322 | 0.564 | 0.556 | 0.043 |
@@ -61,7 +61,7 @@
 | skewed-classif | 2,000 | 0.010 | 0.078 | 0.155 | 0.148 | 0.126 |
 | skewed-classif | 20,000 | 0.064 | 0.423 | 0.808 | 0.830 | 1.201 |
 
-### Rank agreement between fastmi MI and sklearn MI scores
+### Rank agreement between pymutualinfo MI and sklearn MI scores
 
 | dataset | n | Spearman (all features) | Spearman (relevant features) | top-k overlap |
 |---|---|---|---|---|

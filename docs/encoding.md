@@ -1,6 +1,6 @@
 # Encoding Utilities
 
-The `fastmi.encoding` module provides helpers for transforming categorical features into a numeric representation. These encodings are primarily used as a preprocessing step before computing mutual information scores.
+The `pymutualinfo.encoding` module provides helpers for transforming categorical features into a numeric representation. These encodings are primarily used as a preprocessing step before computing mutual information scores.
 
 ## `encode_features`
 
@@ -28,7 +28,7 @@ A tuple containing the encoded feature matrix and a mapping of column names to t
 
 ```python
 import pandas as pd
-from fastmi.encoding import encode_features
+from pymutualinfo.encoding import encode_features
 
 raw = pd.DataFrame({
     "color": ["red", "blue", "red"],

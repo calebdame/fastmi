@@ -4,7 +4,7 @@ import pytest
 from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LogisticRegression
 
-from fastmi.sklearn import (
+from pymutualinfo.sklearn import (
     FastMISelector,
     MRMRSelector,
     CMIMSelector,

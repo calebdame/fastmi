@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from sklearn.base import clone
 
-from fastmi import (
+from pymutualinfo import (
     FastMISelector,
     pairwise_mutual_information,
     select_features_by_cmim,

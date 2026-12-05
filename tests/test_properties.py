@@ -4,10 +4,10 @@ import numpy as np
 from hypothesis import given, settings, strategies as st
 from hypothesis.extra.numpy import arrays
 
-from fastmi.feature_selection import _encode_pair, select_features_by_jmi
-from fastmi.feature_selection import select_features_by_cmim
-from fastmi.mutual_information import _mi_discrete, _mi_discrete_counter
-from fastmi.utils import discretize
+from pymutualinfo.feature_selection import _encode_pair, select_features_by_jmi
+from pymutualinfo.feature_selection import select_features_by_cmim
+from pymutualinfo.mutual_information import _mi_discrete, _mi_discrete_counter
+from pymutualinfo.utils import discretize
 
 _labels = st.one_of(
     st.integers(-50, 50),

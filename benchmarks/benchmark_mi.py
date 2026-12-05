@@ -5,7 +5,7 @@ from timeit import default_timer as timer
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
-from fastmi.mutual_information import (
+from pymutualinfo.mutual_information import (
     _mi_discrete_counter,
     _mi_discrete_vectorized,
     select_features_by_mutual_information,

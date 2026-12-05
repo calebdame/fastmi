@@ -5,7 +5,7 @@ from timeit import default_timer as timer
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
-from fastmi.feature_selection import select_features_by_jmi
+from pymutualinfo.feature_selection import select_features_by_jmi
 
 sizes = [20_000, 100_000]
 nw = 30

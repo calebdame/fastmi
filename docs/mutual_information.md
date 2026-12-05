@@ -1,6 +1,6 @@
 # Mutual Information Functions
 
-The `fastmi.mutual_information` module implements fast helpers for computing mutual information (MI) between features. The implementation is designed to work efficiently on large data sets by using a bias‑corrected discrete estimator and optionally running computations in parallel.
+The `pymutualinfo.mutual_information` module implements fast helpers for computing mutual information (MI) between features. The implementation is designed to work efficiently on large data sets by using a bias‑corrected discrete estimator and optionally running computations in parallel.
 
 ## `select_features_by_mutual_information`
 
@@ -58,7 +58,7 @@ treated as missing, grouped with `NaN`, and a `UserWarning` names the affected c
 
 ```python
 import pandas as pd
-from fastmi.mutual_information import select_features_by_mutual_information
+from pymutualinfo.mutual_information import select_features_by_mutual_information
 
 X = pd.DataFrame({
     "a": [0, 1, 1, 0],
@@ -111,7 +111,7 @@ Ranks features using the minimal‑Redundancy‑Maximal‑Relevance (mRMR) crite
 ### Example
 
 ```python
-from fastmi.mutual_information import select_features_by_mrmr
+from pymutualinfo.mutual_information import select_features_by_mrmr
 
 ranking = select_features_by_mrmr(X, y, target_type="binary")
 ```
@@ -159,7 +159,7 @@ integer-view choice described under [Integer columns](#integer-columns)),
 `True`/`False`, column indices or a boolean mask. With an explicit value, integer
 columns that are not listed are binned.
 
-`binning` (see `fastmi.binning.METHODS`):
+`binning` (see `pymutualinfo.binning.METHODS`):
 
 | Value | Rule |
 |-------|------|
@@ -171,7 +171,7 @@ columns that are not listed are binned.
 | `"quantile"` | `n_bins` equal-frequency bins (rank-based, so invariant to monotone transforms). Ties are never split. |
 | `"hybrid"` | Like `"quantile"`, but every value repeated at least `n / n_bins` times (the zero of zero-inflated data, a censoring cap) gets a bin of its own. |
 
-`n_bins` is an integer or a rule from `fastmi.binning.BIN_COUNT_RULES`, such as
+`n_bins` is an integer or a rule from `pymutualinfo.binning.BIN_COUNT_RULES`, such as
 `"cbrt"` (`ceil(n ** (1/3))`) or `"half_cbrt"` (`ceil(n ** (1/3) / 2)`). Columns with
 no more distinct values than `n_bins` are never merged. Class labels of a discrete
 target are never binned.
@@ -188,7 +188,7 @@ chooses per pair. The choice needs a correction that stays unbiased on very spar
 tables (`"auto"`, `"shuffle"`, `"shuffle_mean"` or `"expected"`); with the others,
 such columns are binned.
 
-`bias_correction` (see `fastmi.mutual_information.BIAS_CORRECTIONS`):
+`bias_correction` (see `pymutualinfo.mutual_information.BIAS_CORRECTIONS`):
 
 | Value | Correction |
 |-------|------------|

@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from fastmi.feature_selection import select_features_by_cmim, select_features_by_jmi
+from pymutualinfo.feature_selection import select_features_by_cmim, select_features_by_jmi
 
 
 def _make_dataset():
@@ -121,9 +121,9 @@ def test_jmi_parallel_consistency(backend):
 
 def _cmim_reference(X, y):
     """Direct (non-incremental) CMIM ranking used as an oracle."""
-    from fastmi.feature_selection import _encode_pair
-    from fastmi.mutual_information import _mi_discrete, _route_pairwise_mi
-    from fastmi.utils import discretize
+    from pymutualinfo.feature_selection import _encode_pair
+    from pymutualinfo.mutual_information import _mi_discrete, _route_pairwise_mi
+    from pymutualinfo.utils import discretize
 
     X = np.asarray(X, dtype=np.float64)
     # Rankings use the unclipped estimates.

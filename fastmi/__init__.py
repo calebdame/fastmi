@@ -1,50 +1,36 @@
-"""Fast mutual information utilities."""
+"""Deprecated alias of :mod:`pymutualinfo`.
 
-from importlib.metadata import PackageNotFoundError as _PackageNotFoundError
-from importlib.metadata import version as _version
+The import package ``fastmi`` (version 0.2.0) was renamed to ``pymutualinfo`` in 0.3.0.
+``import fastmi`` and ``from fastmi.<module> import ...`` keep working but
+emit a :class:`DeprecationWarning`; this alias will be removed in a future
+release. Replace ``fastmi`` with ``pymutualinfo`` in your imports.
+"""
 
-from .encoding import encode_features
-from .utils import discretize
-from .mutual_information import (
-    select_features_by_mutual_information,
-    pairwise_mutual_information,
-    select_features_by_mrmr,
+import warnings
+
+warnings.warn(
+    "The 'fastmi' package has been renamed to 'pymutualinfo'; 'import fastmi' is "
+    "deprecated and will be removed in a future release. Use 'import pymutualinfo' "
+    "instead.",
+    DeprecationWarning,
+    stacklevel=2,
 )
-from .feature_selection import (
-    select_features_by_cmim,
-    select_features_by_jmi,
-    pairwise_interaction_information,
+
+import pymutualinfo as _pkg  # noqa: E402
+from pymutualinfo import __all__, __version__  # noqa: E402,F401
+
+# Re-export the public API. The scikit-learn selectors stay lazy (resolved by
+# __getattr__ below) so that importing the alias does not import scikit-learn.
+globals().update(
+    {name: getattr(_pkg, name) for name in __all__ if name not in _pkg._SELECTORS}
 )
-
-try:
-    __version__ = _version("fastmi")
-except _PackageNotFoundError:  # running from a source checkout
-    __version__ = "0.2.0"
-
-_SELECTORS = {"FastMISelector", "MRMRSelector", "CMIMSelector", "JMISelector"}
 
 
 def __getattr__(name):
-    # The scikit-learn selectors are loaded on first use so that importing
-    # fastmi (including in every worker process of a parallel run) does not
-    # import scikit-learn.
-    if name in _SELECTORS:
-        from . import sklearn as _sklearn
+    # Delegates the lazily loaded scikit-learn selectors (and anything else
+    # not re-exported above) to pymutualinfo.
+    return getattr(_pkg, name)
 
-        return getattr(_sklearn, name)
-    raise AttributeError(f"module 'fastmi' has no attribute {name!r}")
 
-__all__ = [
-    "encode_features",
-    "discretize",
-    "select_features_by_mutual_information",
-    "pairwise_mutual_information",
-    "select_features_by_mrmr",
-    "select_features_by_cmim",
-    "select_features_by_jmi",
-    "pairwise_interaction_information",
-    "FastMISelector",
-    "MRMRSelector",
-    "CMIMSelector",
-    "JMISelector",
-]
+def __dir__():
+    return sorted(set(globals()) | set(__all__))

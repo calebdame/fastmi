@@ -3,14 +3,14 @@
 import numpy as np
 import pytest
 
-from fastmi import (
+from pymutualinfo import (
     pairwise_mutual_information,
     select_features_by_cmim,
     select_features_by_jmi,
     select_features_by_mrmr,
     select_features_by_mutual_information,
 )
-from fastmi.utils import discretize_with_missing
+from pymutualinfo.utils import discretize_with_missing
 
 
 def _data_with_nans():
@@ -32,7 +32,7 @@ def test_discretize_with_missing_assigns_nan_its_own_label():
 
 
 def test_discretize_with_missing_without_nans_matches_discretize():
-    from fastmi.utils import discretize
+    from pymutualinfo.utils import discretize
 
     values = np.random.default_rng(1).normal(size=200)
     assert np.array_equal(discretize_with_missing(values), discretize(values))
@@ -66,8 +66,8 @@ def test_selectors_handle_missing_features(selector):
 def test_missing_value_path_matches_string_label_reference():
     # Reference: the original implementation labelled missing entries with the
     # string "NaN", appended after the observed rows.
-    from fastmi.mutual_information import _mi_discrete
-    from fastmi.utils import discretize
+    from pymutualinfo.mutual_information import _mi_discrete
+    from pymutualinfo.utils import discretize
 
     rng = np.random.default_rng(3)
     x = rng.normal(size=500)

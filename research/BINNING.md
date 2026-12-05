@@ -513,7 +513,7 @@ against the per-pair reference and the serial path):
   and n=1e5, 435 tasks of 3.2 MB each. The discretised columns are now one int32
   column-major code matrix. Workers get it once, through a pool initializer or
   joblib's memory map, and score chunks of pairs.
-- **Lazy imports.** `import fastmi` pulled in scikit-learn through the label encoder,
+- **Lazy imports.** `import pymutualinfo` pulled in scikit-learn through the label encoder,
   `check_random_state` and the selector module, and every worker process paid for it
   again. It now takes 0.19 s instead of 0.40 s.
 

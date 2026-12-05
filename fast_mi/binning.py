@@ -1,7 +1,7 @@
-"""Deprecated alias of :mod:`fastmi.binning`."""
+"""Deprecated alias of :mod:`pymutualinfo.binning`."""
 
 import sys
 
-import fastmi.binning
+import pymutualinfo.binning
 
-sys.modules[__name__] = fastmi.binning
+sys.modules[__name__] = pymutualinfo.binning

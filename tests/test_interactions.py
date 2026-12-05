@@ -3,7 +3,7 @@
 import numpy as np
 import pandas as pd
 
-from fastmi import pairwise_interaction_information, select_features_by_mutual_information
+from pymutualinfo import pairwise_interaction_information, select_features_by_mutual_information
 
 
 def test_finds_xor_pairs():
@@ -31,8 +31,8 @@ def test_redundant_copies_have_negative_interaction_information():
 
 
 def test_matches_its_definition():
-    from fastmi.mutual_information import _mi_discrete
-    from fastmi.utils import discretize
+    from pymutualinfo.mutual_information import _mi_discrete
+    from pymutualinfo.utils import discretize
 
     rng = np.random.default_rng(16)
     X = rng.standard_normal((1_500, 3))

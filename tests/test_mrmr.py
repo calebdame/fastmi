@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from fastmi.mutual_information import pairwise_mutual_information, select_features_by_mrmr
+from pymutualinfo.mutual_information import pairwise_mutual_information, select_features_by_mrmr
 
 
 def test_pairwise_matrix_shape():

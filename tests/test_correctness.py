@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from sklearn.metrics import mutual_info_score
 
-from fastmi.mutual_information import (
+from pymutualinfo.mutual_information import (
     _mi_discrete,
     _mi_discrete_counter,
     select_features_by_mutual_information,
