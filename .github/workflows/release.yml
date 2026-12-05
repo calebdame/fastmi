@@ -52,7 +52,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/fastmi
+      url: https://pypi.org/p/pymutualinfo
     permissions:
       id-token: write  # OIDC token for PyPI trusted publishing
     steps:

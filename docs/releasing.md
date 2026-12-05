@@ -9,9 +9,9 @@ Connect), so no API token is stored in the repository.
 1. On PyPI, open *Your account → Publishing* and add a **pending publisher**
    (it turns into a regular trusted publisher on the first upload, which also
    creates the project):
-   - PyPI project name: `fastmi`
+   - PyPI project name: `pymutualinfo`
    - Owner: `calebdame`
-   - Repository name: `fastmi`
+   - Repository name: `pymutualinfo`
    - Workflow name: `release.yml`
    - Environment name: `pypi`
 2. On GitHub, the repository has an environment named `pypi` whose

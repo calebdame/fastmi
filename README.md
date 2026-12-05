@@ -1,6 +1,6 @@
-# fastmi
+# pymutualinfo
 
-[![License: BSD-3-Clause](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](https://github.com/calebdame/fastmi/blob/main/LICENSE)
+[![License: BSD-3-Clause](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](https://github.com/calebdame/pymutualinfo/blob/main/LICENSE)
 
 Fast, accurate mutual information for ranking and selecting features in tabular data,
 with redundancy-aware selectors (mRMR, CMIM, JMI) and native support for NaN and
@@ -9,7 +9,13 @@ string columns.
 ## Install
 
 ```bash
-pip install fastmi
+pip install pymutualinfo
+```
+
+The package imports as `fastmi`:
+
+```python
+import fastmi
 ```
 
 Requires Python 3.10 or newer. Dependencies: NumPy, pandas, scikit-learn, joblib and
@@ -28,7 +34,7 @@ order = select_features_by_mrmr(X, y, target_type="binary")                  # c
 `target_type="classification"` for multiclass labels and `"continuous"` for regression
 targets.
 
-## Why fastmi
+## Why pymutualinfo
 
 **Better rankings than scikit-learn's KSG estimator.** On 800 synthetic datasets with
 exact ground-truth MI (heavy tails, skew, point masses, integer columns, weak and strong
@@ -62,9 +68,9 @@ near-duplicate columns do not crowd out independent signals.
 only together.
 
 The full results and the commands that reproduce them are in
-[benchmarks/RESULTS.md](https://github.com/calebdame/fastmi/blob/main/benchmarks/RESULTS.md)
+[benchmarks/RESULTS.md](https://github.com/calebdame/pymutualinfo/blob/main/benchmarks/RESULTS.md)
 (speed and selection against scikit-learn) and
-[research/BINNING.md](https://github.com/calebdame/fastmi/blob/main/research/BINNING.md)
+[research/BINNING.md](https://github.com/calebdame/pymutualinfo/blob/main/research/BINNING.md)
 (estimator study: ranking quality, absolute error, speed).
 
 ## scikit-learn pipelines
@@ -91,19 +97,19 @@ They support `get_feature_names_out` and `set_output(transform="pandas")`.
 The defaults are tuned for ranking and selecting features. For accurate absolute MI
 values at n >= 5000, use `n_bins="accurate"`. For small samples with very strong
 dependence, a kNN estimator on ranks is more accurate. The
-[settings-by-goal table](https://github.com/calebdame/fastmi/blob/main/docs/mutual_information.md#which-settings-for-which-goal)
+[settings-by-goal table](https://github.com/calebdame/pymutualinfo/blob/main/docs/mutual_information.md#which-settings-for-which-goal)
 covers these cases and the binning, bias-correction and integer-column options.
 
 ## Documentation
 
-- [Mutual information](https://github.com/calebdame/fastmi/blob/main/docs/mutual_information.md):
+- [Mutual information](https://github.com/calebdame/pymutualinfo/blob/main/docs/mutual_information.md):
   `select_features_by_mutual_information`, `pairwise_mutual_information`,
   `select_features_by_mrmr` and the estimator options.
-- [Feature selection](https://github.com/calebdame/fastmi/blob/main/docs/feature_selection.md):
+- [Feature selection](https://github.com/calebdame/pymutualinfo/blob/main/docs/feature_selection.md):
   CMIM, JMI, interaction information and the scikit-learn selectors.
-- [Encoding](https://github.com/calebdame/fastmi/blob/main/docs/encoding.md) and
-  [utilities](https://github.com/calebdame/fastmi/blob/main/docs/utils.md).
-- [Changelog](https://github.com/calebdame/fastmi/blob/main/CHANGELOG.md).
+- [Encoding](https://github.com/calebdame/pymutualinfo/blob/main/docs/encoding.md) and
+  [utilities](https://github.com/calebdame/pymutualinfo/blob/main/docs/utils.md).
+- [Changelog](https://github.com/calebdame/pymutualinfo/blob/main/CHANGELOG.md).
 
 ## Leak-free modeling
 
@@ -119,8 +125,8 @@ The package was called `fast_mi` before 0.2.0. `import fast_mi` still works but 
 `DeprecationWarning`; replace it with `import fastmi`. Version 0.2.0 also changes the
 default estimator, so scores differ from 0.1.0; `binning="fd", bias_correction="shuffle"`
 reproduces the old scores. See the
-[changelog](https://github.com/calebdame/fastmi/blob/main/CHANGELOG.md).
+[changelog](https://github.com/calebdame/pymutualinfo/blob/main/CHANGELOG.md).
 
 ## License
 
-BSD 3-Clause. See [LICENSE](https://github.com/calebdame/fastmi/blob/main/LICENSE).
+BSD 3-Clause. See [LICENSE](https://github.com/calebdame/pymutualinfo/blob/main/LICENSE).

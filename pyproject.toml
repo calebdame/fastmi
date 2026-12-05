@@ -3,7 +3,7 @@ requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "fastmi"
+name = "pymutualinfo"
 version = "0.2.0"
 description = "Fast mutual information estimation and MI-based feature selection (mRMR, CMIM, JMI) for tabular data"
 readme = "README.md"
@@ -47,11 +47,11 @@ dependencies = [
 test = ["pytest>=7", "pytest-cov", "hypothesis>=6"]
 
 [project.urls]
-Homepage = "https://github.com/calebdame/fastmi"
-Repository = "https://github.com/calebdame/fastmi"
-Documentation = "https://github.com/calebdame/fastmi/tree/main/docs"
-Changelog = "https://github.com/calebdame/fastmi/blob/main/CHANGELOG.md"
-Issues = "https://github.com/calebdame/fastmi/issues"
+Homepage = "https://github.com/calebdame/pymutualinfo"
+Repository = "https://github.com/calebdame/pymutualinfo"
+Documentation = "https://github.com/calebdame/pymutualinfo/tree/main/docs"
+Changelog = "https://github.com/calebdame/pymutualinfo/blob/main/CHANGELOG.md"
+Issues = "https://github.com/calebdame/pymutualinfo/issues"
 
 [tool.setuptools]
 # `fast_mi` is the deprecated pre-0.2.0 name, kept as a thin alias of `fastmi`.

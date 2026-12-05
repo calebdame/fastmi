@@ -5,7 +5,7 @@
 First public release, published on PyPI as `fastmi`. Highlights since 0.1.0:
 
 - **Renamed to `fastmi`.** The distribution and the import package are now
-  `fastmi`, and the repository moved to `github.com/calebdame/fastmi` (the old
+  `fastmi`, and the repository moved to `github.com/calebdame/pymutualinfo` (the old
   URL redirects). `import fast_mi` and `from fast_mi.<module> import ...` keep
   working through a deprecated alias that emits a `DeprecationWarning`; it will
   be removed in a future release.
