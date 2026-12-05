@@ -1,0 +1,7 @@
+# The sdist carries the package, tests, docs and changelog. The research and
+# benchmark code (and its result files) stay in the repository only.
+include CHANGELOG.md
+graft docs
+prune research
+prune benchmarks
+global-exclude *.py[cod]

@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fastmi"
+version = "0.2.0"
+description = "Fast mutual information estimation and MI-based feature selection (mRMR, CMIM, JMI) for tabular data"
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{name = "Caleb Dame"}]
+keywords = [
+    "mutual information",
+    "feature selection",
+    "mrmr",
+    "cmim",
+    "jmi",
+    "information theory",
+    "scikit-learn",
+    "pandas",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+    "numpy>=1.22",
+    "pandas>=1.5",
+    "scikit-learn>=1.1",
+    "joblib>=1.1",
+    "tqdm>=4.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "pytest-cov", "hypothesis>=6"]
+
+[project.urls]
+Homepage = "https://github.com/calebdame/fastmi"
+Repository = "https://github.com/calebdame/fastmi"
+Documentation = "https://github.com/calebdame/fastmi/tree/main/docs"
+Changelog = "https://github.com/calebdame/fastmi/blob/main/CHANGELOG.md"
+Issues = "https://github.com/calebdame/fastmi/issues"
+
+[tool.setuptools]
+# `fast_mi` is the deprecated pre-0.2.0 name, kept as a thin alias of `fastmi`.
+packages = ["fastmi", "fast_mi"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

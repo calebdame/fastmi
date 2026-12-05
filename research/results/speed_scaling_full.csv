@@ -1,0 +1,32 @@
+case,n_jobs,backend,seconds
+import fast_mi,1,,0.1886357569892425
+"scores, n=1e+06, p=40",1,multiprocessing,1.8816423039825168
+"mRMR, n=1e+05, p=30",1,multiprocessing,0.5008232869731728
+"pairwise MI, n=1e+05, p=30",1,multiprocessing,0.4858443150005769
+"scores, n=1e3, p=16 (start-up)",2,multiprocessing,0.021252664999337867
+"scores, n=1e+06, p=40",2,multiprocessing,1.0248267459974159
+"mRMR, n=1e+05, p=30",2,multiprocessing,0.3636638280004263
+"pairwise MI, n=1e+05, p=30",2,multiprocessing,0.34085785900242627
+"scores, n=1e3, p=16 (start-up)",4,multiprocessing,0.01748069198220037
+"scores, n=1e+06, p=40",4,multiprocessing,0.7036771020211745
+"mRMR, n=1e+05, p=30",4,multiprocessing,0.2556811099930201
+"pairwise MI, n=1e+05, p=30",4,multiprocessing,0.23953101498773322
+"scores, n=1e3, p=16 (start-up)",8,multiprocessing,0.009008872992126271
+"scores, n=1e+06, p=40",8,multiprocessing,0.7257458029780537
+"mRMR, n=1e+05, p=30",8,multiprocessing,0.21583025599829853
+"pairwise MI, n=1e+05, p=30",8,multiprocessing,0.2043152769911103
+"scores, n=1e+06, p=40",1,joblib,1.7616368220187724
+"mRMR, n=1e+05, p=30",1,joblib,0.5030966349877417
+"pairwise MI, n=1e+05, p=30",1,joblib,0.4780158270150423
+"scores, n=1e3, p=16 (start-up)",2,joblib,0.010646458977134898
+"scores, n=1e+06, p=40",2,joblib,1.042423468985362
+"mRMR, n=1e+05, p=30",2,joblib,0.3228045620198827
+"pairwise MI, n=1e+05, p=30",2,joblib,0.39433743502013385
+"scores, n=1e3, p=16 (start-up)",4,joblib,0.010696728015318513
+"scores, n=1e+06, p=40",4,joblib,0.7218185590172652
+"mRMR, n=1e+05, p=30",4,joblib,0.30969625400030054
+"pairwise MI, n=1e+05, p=30",4,joblib,0.2946295870060567
+"scores, n=1e3, p=16 (start-up)",8,joblib,0.01113201500265859
+"scores, n=1e+06, p=40",8,joblib,0.7514325469965115
+"mRMR, n=1e+05, p=30",8,joblib,0.2598271909810137
+"pairwise MI, n=1e+05, p=30",8,joblib,0.2554626140045002
